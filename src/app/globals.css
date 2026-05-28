@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --grain-opacity: 0.04;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Premium, keyboard-only focus ring — never clipped by overflow:hidden cards */
+:where(a, button, input, select, textarea, [tabindex], [role='button']):focus-visible {
+  outline: 2px solid rgba(52, 224, 161, 0.85);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+/* Minimal glow for hero display type (OLED-friendly) */
+.glow-text {
+  text-shadow: 0 0 40px rgba(52, 224, 161, 0.22);
+}
+
+/* Interactive affordance + tactile press on all buttons */
+button:not(:disabled) {
+  cursor: pointer;
+}
+button:not(:disabled):active {
+  transform: translateY(0.5px);
+}
+
+/* Premium fine-grain texture overlay */
+.grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Gold gradient text */
+.text-gradient-gold {
+  background: linear-gradient(100deg, #E0C886 0%, #C9A24B 40%, #F4E6C0 60%, #C9A24B 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-cream {
+  background: linear-gradient(180deg, #FDFAF2 0%, #EFE6D1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glass card */
+.glass {
+  background: rgba(31, 64, 48, 0.18);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(219, 190, 116, 0.14);
+}
+
+.glass-light {
+  background: rgba(249, 244, 234, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(249, 244, 234, 0.08);
+}
+
+/* Hairline divider */
+.hairline {
+  background: linear-gradient(90deg, transparent, rgba(219, 190, 116, 0.3), transparent);
+}
+
+::selection {
+  background: rgba(201, 162, 75, 0.3);
+  color: #FDFAF2;
+}
+
+/* Scroll/paint entrance — visible-safe (never gated on JS) */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+.reveal {
+  animation: reveal-up 0.8s both cubic-bezier(0.21, 0.47, 0.32, 0.98);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .animate-marquee, .animate-float, .animate-drift-slow, .animate-drift-slower { animation: none !important; }
+}
+
+/* Electric accent gradient text */
+.text-gradient-electric {
+  background: linear-gradient(100deg, #5BE9B5 0%, #34E0A1 45%, #E0C886 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glow ring behind hero elements */
+.glow-electric {
+  box-shadow: 0 0 0 1px rgba(52, 224, 161, 0.15), 0 20px 80px -20px rgba(52, 224, 161, 0.35);
+}
+.glow-gold {
+  box-shadow: 0 0 0 1px rgba(219, 190, 116, 0.18), 0 24px 90px -30px rgba(201, 162, 75, 0.4);
+}
+
+/* Marquee row — duplicate children for seamless loop */
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* Bento card base */
+.bento {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: rgba(20, 32, 26, 0.55);
+  border: 1px solid rgba(249, 244, 234, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(249, 244, 234, 0.04),
+    0 12px 36px -22px rgba(0, 0, 0, 0.85);
+  transition: border-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+}
+.bento:hover {
+  border-color: rgba(52, 224, 161, 0.35);
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1px 0 rgba(52, 224, 161, 0.16),
+    0 24px 54px -24px rgba(0, 0, 0, 0.9);
+}
+.bento-spot::after {
+  content: '';
+  position: absolute;
+  width: 16rem; height: 16rem;
+  top: -6rem; right: -6rem;
+  background: radial-gradient(circle, rgba(52,224,161,0.18), transparent 70%);
+  pointer-events: none;
+}
+
+/* Gradient hairline along the top edge of a card — adds depth to KPI tiles */
+.accent-top::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(52, 224, 161, 0.55), transparent);
+  pointer-events: none;
+}
