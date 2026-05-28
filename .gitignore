@@ -6,3 +6,8 @@ out/
 .env.*
 *.log
 .DS_Store
+.netlify/
+.next-build/
+.omc/
+previews/
+tsconfig.tsbuildinfo
